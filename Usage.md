@@ -180,7 +180,7 @@ scheme can be composed of any character (as long as its a valid filename) and/or
 - `S<season_num>E<episode_num> - <parent-parent> <parent> static text` 
     - *output*: `S01E01 - Fruits Basket Season 1 static text`
 
-## Naming Scheme APIs
+# Naming Scheme APIs
 Current APIs are:
 1. `<season_num>`
     - represents the season number which is based on series type, and directory structure and naming
