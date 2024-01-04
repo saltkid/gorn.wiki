@@ -1,0 +1,1 @@
+ This is a guide on how to structure your directory to work with **gorn**
