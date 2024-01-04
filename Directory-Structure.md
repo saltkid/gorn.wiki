@@ -34,7 +34,7 @@ Current valid subroot names (case insensitive):
 
 # Series / TV Shows
 Series contain episodes which may be under a season. The filename of an episode number can be the ff:
-1. `S01E01 series_title.ext` *default for series*
+1. `S01E01 series_title.ext`
 2. your own custom naming scheme
     - input:
     - `S<season_num>E<episode_num> - <parent-parent> <parent> something static`
@@ -239,9 +239,8 @@ movies: <parent-parent> <parent>
 ```
 
 # Movies
-Movies contain a movie file which may be under a movie set. The filename of a movie can be the ff
-
-1. name of `parent_dir` will be the title of the movie - *default for both standalone and movie sets*
+Movies contain a movie file which may be under a movie set. The filename of a movie can be the ff:
+1. name of `parent_dir`
 2. your own custom naming scheme
     - `<parent-parent> - <parent> something static`
     - `Rebuild of Evangelion - Evangelion 1.0 You are (Not) Alone something static`
