@@ -73,7 +73,8 @@ By default, **gorn** will populate flags 4-7 below with default values. This is 
 
 `--options` flag will ensure the flags are not populated with default values. Since there will be no values, the user will be prompted to input them either during:
 - *per series type level*
-- *per series entry level* (if no input on per series type level)
+- *per series entry level* (if inputted `var` on per series type level)
+- *per series season level* (if inputted `var` on per series entry level)
 
 Example:
 ```
@@ -97,7 +98,8 @@ This can be useful if you only have episodes that are canon, aka you don't have 
 
 If this flag is set to `var`, **gorn** will ask for user input whether or not to keep the episode numbers again:
 - *per series type level*
-- *per series entry level*
+- *per series entry level* (if inputted `var` on per series type level)
+- *per series season level* (if inputted `var` on per series entry level)
 
 Example:
 ```
@@ -117,7 +119,8 @@ By default, episode numbers are padded to 2 digits and will start at 01. You can
 
 If this flag is set to `var`, **gorn** will ask for user input again on what starting episode number to start at:
 - *per series type level*
-- *per series entry level*
+- *per series entry level* (if inputted `var` on per series type level)
+- *per series season level* (if inputted `var` on per series entry level)
 
 Example:
 ```
@@ -141,7 +144,8 @@ If the flag is set to `all yes`, **gorn** will rename the files in the specials/
 
 If this flag is set to `var`, **gorn** will ask for user input again on whether or not to rename the files in the specials/extras directory as season 0 under a series entry:
 - *per series type level*
-- *per series entry level*
+- *per series entry level* (if inputted `var` on per series type level)
+- *no input for per series season level since `var` is not allowed in per series entry level*
 
 Example: 
 ```
@@ -163,7 +167,8 @@ By default, **gorn** will rename the files differently based on the type of medi
 
 If the flag is set to `var`, **gorn** will ask for user input again on the naming scheme:
 - *per series type level*
-- *per series entry level*
+- *per series entry level* (if inputted `var` on per series type level)
+- *per series season level* (if inputted `var` on per series entry level)
 
 Example: 
 ```
