@@ -28,7 +28,7 @@ gorn -r path/to/root/dir -s path/to/another/series/subroot/dir -m path/to/anothe
 
 Note that user should specify at least one: `--root`, `--series`, or `--movies`.
 
-## Optional Flags
+# Optional Flags
 Some of these flags have default values if they are not specified.
 This is different from the default value if a flag is specified but without a value.
 
