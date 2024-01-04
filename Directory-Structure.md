@@ -42,7 +42,7 @@ Series contain episodes which may be under a season. The filename of an episode 
     - `S01E01 - Fruits Basket Season 1 something static`
     - `S01E02 - Fruits Basket Season 1 something static`
 
-## Series Directory Structure per Series Type
+## Series Types
 ### 1. single season no movie/s
 directory input
 ```
@@ -247,7 +247,7 @@ Movies contain a movie file which may be under a movie set. The filename of a mo
     - `Rebuild of Evangelion - Evangelion 1.0 You are (Not) Alone something static`
     - `Rebuild of Evangelion - Evangelion 2.0 You can (Not) Advance something static`
 
-## Movie Directory Structure per Series Type
+## Movie Types
 ### 1. standalone movies
 directory input
 ```
