@@ -247,7 +247,7 @@ Movies contain a movie file which may be under a movie set. The filename of a mo
     - `Rebuild of Evangelion - Evangelion 1.0 You are (Not) Alone something static`
     - `Rebuild of Evangelion - Evangelion 2.0 You can (Not) Advance something static`
 
-## current valid directory structures
+## Movie Directory Structure per Series Type
 ### 1. standalone movies
 directory input
 ```
