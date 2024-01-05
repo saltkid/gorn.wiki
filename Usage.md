@@ -1,43 +1,62 @@
 # Usage
-This will rename all series and movies in the root directory based on directory naming and structure.
 ```
-gorn --root path/to/root/dir
+gorn [command] <args> [--flags] <args>
+gorn [--switch] <args>
 ```
+1. [**Commands**](#commands)
+    - Commands dictate the behavior of **gorn** and are required to be able to rename media files
+2. [**Switches**](#switches)
+    - Switches are flags that switch the behavior of **gorn** from its default behavior of renaming media files
+3. [**Flags**](#flags)
+    - Flags modifies the behavior of **gorn** when renaming media files.
 
+## Commands
+### 1. root
+- **values:** `<path/to/root/dir>`
+
+This will rename all series and movies in the root directory based on directory naming and structure.
+
+Example:
+```
+gorn root path/to/root/dir
+```
 The episode numbers per entry/season/part will be padded to 2 digits and will start at 01. movies will be named based on the directory they are in.Naming scheme will vary depending on the type of media which gorn will detect:
 - standalone movie, movie set
 - single season, multiple seasons, and named parts/seasons. all with or without movies
 
-For more information about naming schemes, go to [scheme](#scheme)
+For more information about different naming schemes per media type, go to [scheme](#scheme)
 
 User can specify multiple root/subroot directories to rename.
 ```
-gorn -r path/to/root/dir --root path/to/another/root/dir
+gorn -r path/to/root/dir root path/to/another/root/dir
 ```
+### 2. series and movies
+- **values:** `<path/to/subroot/dir>`
 
-User can specify series and movie subroot dirs separately. User can also specify multiple subroot dirs. Other than that, it shares the same default renaming behavior as specifying a root dir
+User can specify series and movie subroot dirs separately. User can also specify multiple subroot dirs. Other than that, it shares the same default renaming behavior as specifying a root dir.
+
+Examples:
 ```
-gorn --series path/to/series/subroot/dir
+gorn series path/to/series/subroot/dir
 ```
 ```
-gorn --movies path/to/movies/subroot/dir
+gorn movies path/to/movies/subroot/dir
 ```
 ```
 gorn -r path/to/root/dir -s path/to/another/series/subroot/dir -m path/to/another/movies/subroot/dir
 ```
 
-Note that user should specify at least one: `--root`, `--series`, or `--movies`.
+Notes:
+- user should specify at least one `root`, `series`, or `movies` dir
+- there are validations to check:
+    1. if the dir path exists
+    2. if multiple dir paths are specified, checks if they are unique
+    3. if multiple dir paths are specified, checks if they are not subdirs of each other
 
-# Optional Flags
-Some of these flags have default values if they are not specified.
-This is different from the default value if a flag is specified but without a value.
-
-- if `--keep-ep-nums` is not specified, it still has a default value (`default`).
-- if `--naming-scheme` is specified without a value, it will have a default value (`yes`).
-
+## Switches
 ### 1. --help
 - **short form:** `-h`
-- **values:** `<other flags>`
+- **values:** `<commands> | <switches> | <flags>`
 - **default:** none
 
 Shows the simple help message. If user inputted a flag right after `--help`, it will show the detailed help message for that specific flag.
@@ -64,27 +83,14 @@ gorn -v
 gorn --version
 ```
 
-### 3. --options
-- **short form:** `-o`
-- **values:** none
-- **default:** none
+## Flags
+Flags have default values if they are not specified.
+This is different from the default value if a flag is specified but without a value.
 
-By default, **gorn** will populate flags 4-7 below with default values. This is on an *all media level*.
+- if `--keep-ep-nums` is not specified, it still has a default value (`default`).
+- if `--keep-ep-nums` is specified without a value, it will have its default value (`yes`).
 
-`--options` flag will ensure the flags are not populated with default values. Since there will be no values, the user will be prompted to input them either during:
-- *per series type level*
-- *per series entry level* (if inputted `var` on per series type level)
-- *per series season level* (if inputted `var` on per series entry level)
-
-Example:
-```
-gorn -o -r path/to/root/dir
-```
-```
-gorn --options -r path/to/root/dir
-```
-
-### 4. --keep-ep-num
+### 1. --keep-ep-num
 - **short form:** `-ken`
 - **values:** `yes | no | default | var`
 - **default if ommitted:** `default`
@@ -109,7 +115,7 @@ gorn -ken -r path/to/root/dir
 gorn --keep-ep-num var -r path/to/root/dir
 ```
 
-### 5. --starting-ep-num
+### 2. --starting-ep-num
 - **short form:** `-sen`
 - **values:** `<num> | default | var`
 - **default if ommitted:** `default`
@@ -130,7 +136,7 @@ gorn -sen 5 -r path/to/root/dir
 gorn --starting-ep-num var -r path/to/root/dir
 ```
 
-### 6. --has-season-0
+### 3. --has-season-0
 - **short form:** `-s0`
 - **values:** `yes | no | default | var`
 - **default if ommitted:** `default`
@@ -155,7 +161,27 @@ gorn -s0 -r path/to/root/dir
 gorn --has-season-0 var -r path/to/root/dir
 ```
 
-### 7. --naming-scheme
+### 4. --options
+- **short form:** `-o`
+- **values:** none
+- **default:** none
+
+By default, **gorn** will populate flags with default values if they are ommitted. This is on an *all media level*.
+
+`--options` flag will ensure the flags are not populated with default values when ommitted. Since there will be no values, the user will be prompted to input them either during:
+- *per series type level*
+- *per series entry level* (if inputted `var` on per series type level)
+- *per series season level* (if inputted `var` on per series entry level)
+
+Example:
+```
+gorn -o -r path/to/root/dir
+```
+```
+gorn --options -r path/to/root/dir
+```
+
+### 5. --naming-scheme
 - **short form:** `-ns`
 - **values:** `"<scheme>" | default | var`
 - **default if ommitted:** `default`
@@ -185,7 +211,7 @@ scheme can be composed of any character (as long as its a valid filename) and/or
 - `S<season_num>E<episode_num> - <parent-parent> <parent> static text` 
     - *output*: `S01E01 - Fruits Basket Season 1 static text`
 
-# Naming Scheme APIs
+## Naming Scheme APIs
 Current APIs are:
 1. `<season_num>`
     - represents the season number which is based on series type, and directory structure and naming
