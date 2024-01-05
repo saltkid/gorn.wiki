@@ -32,6 +32,10 @@ Current valid subroot names (case insensitive):
 1. series, tv shows, shows, tv
 2. movies, movie
 
+*Note that these valid subroot names only apply for subdirs under a root directory which is passed using `--root`*
+
+*This does not apply to series/movie directories directly passed individually using `--series` or `--movies`*
+
 # Series / TV Shows
 Series contain episodes which may be under a season. The filename of an episode number can be the ff:
 1. `S01E01 series_title.ext`
