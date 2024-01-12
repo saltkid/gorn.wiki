@@ -2,39 +2,39 @@
 This is a guide on how to structure your directory to work with **gorn** with examples. Also provided are the default naming schemes per series/movie type
 
 # Root
-Root directories should contain series roots and/or movie roots (let's call these subroots). Each subroot should contain series and movie entries respectively.`
+Root directories should contain series sources and/or movie sources (let's call these sources). Each source should contain series and movie entries respectively.`
 
 sample root directory
 ```
 <root dir>
-|__ <series subroot>
+|__ <series source>
 |   |__ <series entry>
 |   |   |__ ...
 |   |
 |   |__ <series entry>
 |       |__ ...
 |
-|__ <movie subroot>
+|__ <movie source>
 |   |__ <movie entry>
 |   |   |__ ...
 |   |
 |   |__ <movie entry>
 |       |__ ...
 |
-|__ <movie subroot>
+|__ <movie source>
     |__ <movie entry>
         |__ ...
 ```
 *where `...` may mean media files or subdirectories like extras, specials, subs, etc*
 
 
-Current valid subroot names (case insensitive):
+Valid source names (case insensitive):
 1. series, tv shows, shows, tv
 2. movies, movie
 
-*Note that these valid subroot names only apply for subdirs under a root directory which is passed using `--root`*
+*Note that these valid source names only apply for subdirs under a root directory which is passed using `root`*
 
-*This does not apply to series/movie directories directly passed individually using `--series` or `--movies`*
+*This does not apply to series/movie directories directly passed individually using `series` or `movies`*
 
 # Series / TV Shows
 Series contain episodes which may be under a season. The filename of an episode number can be the ff:
