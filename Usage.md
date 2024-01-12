@@ -20,30 +20,30 @@ Example:
 ```
 gorn root path/to/root/dir
 ```
-The episode numbers per entry/season/part will be padded to 2 digits and will start at 01. movies will be named based on the directory they are in.Naming scheme will vary depending on the type of media which gorn will detect:
+The episode numbers per entry/season/part will be padded to 2 digits and will start at 01. movies will be named based on the directory they are in. Naming scheme will vary depending on the type of media which gorn will detect:
 - standalone movie, movie set
 - single season, multiple seasons, and named parts/seasons. all with or without movies
 
 For more information about different naming schemes per media type, go to [scheme](#scheme)
 
-User can specify multiple root/subroot directories to rename.
+User can specify multiple root/source directories to rename.
 ```
-gorn -r path/to/root/dir root path/to/another/root/dir
+gorn root path/to/root/dir root path/to/another/root/dir
 ```
 ### 2. series and movies
-- **values:** `<path/to/subroot/dir>`
+- **values:** `<path/to/source/dir>`
 
-User can specify series and movie subroot dirs separately. User can also specify multiple subroot dirs. Other than that, it shares the same default renaming behavior as specifying a root dir.
+User can specify series and movie source dirs separately. User can also specify multiple source dirs. Other than that, it shares the same default renaming behavior as specifying a root dir.
 
 Examples:
 ```
-gorn series path/to/series/subroot/dir
+gorn series path/to/series/source/dir
 ```
 ```
-gorn movies path/to/movies/subroot/dir
+gorn movies path/to/movies/source/dir
 ```
 ```
-gorn -r path/to/root/dir -s path/to/another/series/subroot/dir -m path/to/another/movies/subroot/dir
+gorn -r path/to/root/dir -s path/to/another/series/source/dir -m path/to/another/movies/source/dir
 ```
 
 Notes:
@@ -239,7 +239,7 @@ Current APIs are:
             - `<parent: 'S(\d+)'>` which will copy the capture group `(\d+)` that is prepended by `S` from the parent directory name. Notes:
                 1. it can only have one capture group per part
 
-                2. each part is separated by `|`
+                2. each part is separated by outermost pipes `|`
 
                 3. ie. `S(\d+)|E(\d+)` is valid. It has one capture group per part and has 2 parts
 
