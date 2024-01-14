@@ -2,7 +2,7 @@
 This is a guide on how to structure your directory to work with **gorn** with examples. Also provided are the default naming schemes per series/movie type
 
 # Root
-Root directories should contain series sources and/or movie sources (let's call these sources). Each source should contain series and movie entries respectively.`
+Root directories should contain series sources and/or movie sources. Each source should contain series and movie entries respectively.
 
 sample root directory
 ```
@@ -32,9 +32,9 @@ Valid source names (case insensitive):
 1. series, tv shows, shows, tv
 2. movies, movie
 
-*Note that these valid source names only apply for subdirs under a root directory which is passed using `root`*
+*Note that these valid source names only apply for subdirs under a root directory which is passed as an arg to the `root` command*
 
-*This does not apply to series/movie directories directly passed individually using `series` or `movies`*
+*This does not apply to series/movie source directly passed individually using the `series` and `movies` commands*
 
 # Series / TV Shows
 Series contain episodes which may be under a season. The filename of an episode number can be the ff:
@@ -50,7 +50,7 @@ Series contain episodes which may be under a season. The filename of an episode 
 ### 1. single season no movie/s
 directory input
 ```
-<series root dir>
+<series source>
 |__ <series name>
     |__ filename.mkv
     |__ filename2.mkv
@@ -74,7 +74,7 @@ S<season_num>E<episode_num> <parent>
 ### 2. single season with movie/s
 directory input
 ```
-<series root dir>
+<series source>
 |__ <series name>
     |__ <series name>
     |   |__ filename.mkv
@@ -109,7 +109,7 @@ movies: <parent-parent> <parent>
 ### 3. multiple season no movie/s
 directory input
 ```
-<series root dir>
+<series source>
 |__ <series name>
     |__ <season name>
     |   |__ filename.mkv
@@ -148,7 +148,7 @@ movies: <parent-parent> <parent>
 ### 4. multiple season with movie/s
 directory input
 ```
-<series root dir>
+<series source>
 |__ <series name>
     |__ <specials dir>
     |   |__ filename.mkv
@@ -199,7 +199,7 @@ movies: <parent-parent> <parent>
 
 directory input
 ```
-<series root dir>
+<series source>
 |__ <series name>
     |__ 01. <season name>
     |   |__ filename.mkv
@@ -254,7 +254,7 @@ Movies contain a movie file which may be under a movie set. The filename of a mo
 ### 1. standalone movies
 directory input
 ```
-<movies root dir>
+<movies source>
 |__ <movie name>
     |__ filename.mkv
 ```
@@ -272,7 +272,7 @@ default formatting
 ### 2. movie sets
 directory input
 ```
-<movies root dir>
+<movies source>
 |__ <movie set name>
     |__ <movie name>
     |   |__ filename.mkv
