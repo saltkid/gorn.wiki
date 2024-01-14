@@ -181,7 +181,37 @@ gorn -o -r path/to/root/dir
 gorn --options -r path/to/root/dir
 ```
 
-### 5. --naming-scheme
+### 5. --logs
+- **short form:** `-l`
+- **values:** `all`, `none`, `<log-header>`
+- **default if ommitted:** `info`
+- **default if no value:** `info`
+
+By default, **gorn** will print out INFO, WARN, and FATAL logs to the console. You can override this by `--logs <log-header>`
+
+*Note*: user can add a postfix `-only` to a header argument for `--logs` to only print that header's logs
+
+**Log Header Meanings**
+1. `FATAL`: errors that cannot be safely skipped and will interrupt process
+2. `WARN`: errors that can be safely skipped
+3. `INFO`: informational logs
+4. `TIME`: logs for timing processes; for performance purposes
+
+**Log Levels based on Headers**
+1. `FATAL`: FATAL logs only
+2. `WARN`: WARN and FATAL logs
+3. `INFO`: INFO, WARN, and FATAL logs
+4. `TIME`: TIME, INFO, WARN, and FATAL logs
+
+Example: 
+```
+gorn -l root path/to/root/dir
+```
+```
+gorn --logs time-only root path/to/root/dir
+```
+
+### 6. --naming-scheme
 - **short form:** `-ns`
 - **values:** `"<scheme>" | default | var`
 - **default if ommitted:** `default`
@@ -201,7 +231,7 @@ Example:
 gorn --naming-scheme var -r path/to/root/dir
 ```
 ```
-gorn -ns "S<season_num>E<episode_num> <parent: '\d+\.\s*([^(]*)(.*$'> <p-2: 1,5>" -r path/to/root/dir
+gorn -ns "S<season_num>E<episode_num> <parent: '\d+\.\s*([^(]*)\(.*$'> <p-2: 1,5>" -r path/to/root/dir
 ```
 
 ### *scheme*
