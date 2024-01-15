@@ -43,7 +43,7 @@ gorn series path/to/series/source/dir
 gorn movies path/to/movies/source/dir
 ```
 ```
-gorn -r path/to/root/dir -s path/to/another/series/source/dir -m path/to/another/movies/source/dir
+gorn root path/to/root/dir -s path/to/another/series/source/dir -m path/to/another/movies/source/dir
 ```
 
 Notes:
@@ -56,7 +56,7 @@ Notes:
 ## Switches
 ### 1. --help
 - **short form:** `-h`
-- **values:** `<commands> | <switches> | <flags>`
+- **values:** `<commands>`, `<switches>`, `<flags>`, no value
 - **default:** none
 
 Shows the simple help message. If user inputted a flag right after `--help`, it will show the detailed help message for that specific flag.
@@ -87,18 +87,18 @@ gorn --version
 Flags have default values if they are not specified.
 This is different from the default value if a flag is specified but without a value.
 
-- if `--keep-ep-nums` is not specified, it still has a default value (`default`).
-- if `--keep-ep-nums` is specified without a value, it will have its default value (`yes`).
+- if `--keep-ep-nums` is not specified, it still has a default value (`false`).
+- if `--keep-ep-nums` is specified without a value, it will have its default value (`true`).
 
 ### 1. --keep-ep-num
 - **short form:** `-ken`
-- **values:** `yes | no | default | var`
-- **default if ommitted:** `default`
-- **default if no value:** `yes`
+- **values:** `var`, no value
+- **default if ommitted:** `false`
+- **default if no value:** `true`
 
 By default, episode numbers are padded to 2 digits and will start at 01. These are automatically generated and renames the files based on natural sorting.
 
-If this flag is set to `yes`, **gorn** will keep the original episode numbers in the filename based on common naming patterns. If none was found in the filename, it will not rename for that specific file.
+If this flag is present, **gorn** will keep the original episode numbers in the filename based on common naming patterns. If none was found in the filename, it will not rename for that specific file.
 
 This can be useful if you only have episodes that are canon, aka you don't have filler episodes, so you want to keep the episode number already in the filename.
 
@@ -109,17 +109,17 @@ If this flag is set to `var`, **gorn** will ask for user input whether or not to
 
 Example:
 ```
-gorn -ken -r path/to/root/dir
+gorn -ken root path/to/root/dir
 ```
 ```
-gorn --keep-ep-num var -r path/to/root/dir
+gorn --keep-ep-num var root path/to/root/dir
 ```
 
 ### 2. --starting-ep-num
 - **short form:** `-sen`
-- **values:** `<num> | default | var`
-- **default if ommitted:** `default`
-- **default if no value:** `1`
+- **values:** `<num>`, `var`
+- **default if ommitted:** `1`
+- **default if no value:** none, will error
 
 By default, episode numbers are padded to 2 digits and will start at 01. You can specify a different starting number to start at by `--starting-ep-num <num>`.
 
@@ -130,23 +130,23 @@ If this flag is set to `var`, **gorn** will ask for user input again on what sta
 
 Example:
 ```
-gorn -sen 5 -r path/to/root/dir
+gorn -sen 5 root path/to/root/dir
 ```
 ```
-gorn --starting-ep-num var -r path/to/root/dir
+gorn --starting-ep-num var root path/to/root/dir
 ```
 
 ### 3. --has-season-0
 - **short form:** `-s0`
-- **values:** `yes | no | default | var`
-- **default if ommitted:** `default`
-- **default if no value:** `yes`
+- **values:** `var`, no value
+- **default if ommitted:** `false`
+- **default if no value:** `true`
 
 By default, the media files in specials/extras directory under a series entry will be ignored and are not renamed.
 
-If the flag is set to `yes`, **gorn** will rename the files in the specials/extras directory under a series entry, treating it as *season 0*.
+If the flag is present, **gorn** will rename the files in the specials/extras directory under a series entry, treating it as *season 0*.
 
-*Note that if the flag is set to `yes`, there must be ***ONE*** special/extras directory under the series entry. If there are multiple, it won't rename the files and inform the user. If the flag is set to `no`, there can be any number of specials/extras directories*
+*Note that if the flag is present, there must be ***ONE*** special/extras directory under the series entry. If there are multiple, it won't rename the files and inform the user. Otherwise, there can be any number of specials/extras directories*
 
 If this flag is set to `var`, **gorn** will ask for user input again on whether or not to rename the files in the specials/extras directory as season 0 under a series entry:
 - *per series type level*
@@ -155,10 +155,10 @@ If this flag is set to `var`, **gorn** will ask for user input again on whether 
 
 Example: 
 ```
-gorn -s0 -r path/to/root/dir
+gorn -s0 root path/to/root/dir
 ```
 ```
-gorn --has-season-0 var -r path/to/root/dir
+gorn --has-season-0 var root path/to/root/dir
 ```
 
 ### 4. --options
@@ -175,15 +175,15 @@ By default, **gorn** will populate flags with default values if they are ommitte
 
 Example:
 ```
-gorn -o -r path/to/root/dir
+gorn -o root path/to/root/dir
 ```
 ```
-gorn --options -r path/to/root/dir
+gorn --options root path/to/root/dir
 ```
 
 ### 5. --logs
 - **short form:** `-l`
-- **values:** `all`, `none`, `<log-header>`
+- **values:** `none`, `<log-header>`, no value
 - **default if ommitted:** `info`
 - **default if no value:** `info`
 
@@ -213,9 +213,9 @@ gorn --logs time-only root path/to/root/dir
 
 ### 6. --naming-scheme
 - **short form:** `-ns`
-- **values:** `"<scheme>" | default | var`
+- **values:** `"<scheme>"`, `default`, `var`
 - **default if ommitted:** `default`
-- **default if no value:** none
+- **default if no value:** none, will error
 
 By default, **gorn** will rename the files differently based on the type of media. User can override this by `--naming-scheme "<scheme>"` or `--naming-scheme var`.
 
@@ -228,10 +228,10 @@ If the flag is set to `var`, **gorn** will ask for user input again on the namin
 
 Example: 
 ```
-gorn --naming-scheme var -r path/to/root/dir
+gorn --naming-scheme var root path/to/root/dir
 ```
 ```
-gorn -ns "S<season_num>E<episode_num> <parent: '\d+\.\s*([^(]*)\(.*$'> <p-2: 1,5>" -r path/to/root/dir
+gorn -ns "S<season_num>E<episode_num> <parent: '\d+\.\s*([^(]*)\(.*$'> <p-2: 1,5>" root path/to/root/dir
 ```
 
 ### *scheme*
